@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meditação Espiritual - Dia 1: A Sondagem do Coração</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        quote: ['"Cinzel Decorative"', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            100: '#fbf7ee',
+                            200: '#f4ebd2',
+                            300: '#ebd9a8',
+                            400: '#dfbe73',
+                            500: '#d4a342',
+                            600: '#b8822f',
+                            700: '#926027',
+                            800: '#784d25',
+                            900: '#643f23',
+                        },
+                        sanctuary: {
+                            950: '#0c0d10',
+                            900: '#14171e',
+                            800: '#1e222c',
+                            700: '#2b313f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        .parchment-pattern {
+            background-color: #faf7f2;
+            background-image: radial-gradient(#e5dec9 0.75px, transparent 0.75px), radial-gradient(#e5dec9 0.75px, #faf7f2 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+        .dark .sanctuary-pattern {
+            background-color: #0b0d13;
+            background-image: radial-gradient(#1f2636 0.75px, transparent 0.75px);
+            background-size: 28px 28px;
+        }
+        .glow-gold {
+            box-shadow: 0 0 40px -10px rgba(212, 163, 66, 0.2);
+        }
+        .drop-cap::first-letter {
+            font-family: 'Cormorant Garamond', serif;
+            float: left;
+            font-size: 3.6rem;
+            line-height: 0.8;
+            padding-top: 4px;
+            padding-right: 8px;
+            padding-bottom: 2px;
+            font-weight: 700;
+            color: #d4a342;
+        }
+    </style>
+</head>
+<body class="min-h-screen sanctuary-pattern text-slate-800 dark:text-slate-200 transition-colors duration-500 font-sans antialiased flex flex-col items-center justify-center p-3 sm:p-6 lg:p-10">
+
+    <!-- Container Principal do Card -->
+    <main class="w-full max-w-3xl bg-white dark:bg-sanctuary-900 border border-gold-400/30 dark:border-gold-500/20 rounded-3xl shadow-2xl overflow-hidden glow-gold transition-all duration-300 my-4">
+        
+        <!-- Barra Superior de Ferramentas / Controles de Leitura -->
+        <header class="px-6 py-4 bg-slate-50/80 dark:bg-sanctuary-950/60 border-b border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex items-center space-x-2 text-gold-600 dark:text-gold-400 font-medium tracking-widest uppercase">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+                <span>Momento com Deus</span>
+            </div>
+
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <!-- Temporizador de Silêncio -->
+                <button id="timerBtn" onclick="toggleTimer()" class="flex items-center space-x-1 px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-gold-700 dark:text-gold-300 border border-gold-400/30 hover:bg-gold-500/20 transition-all" title="Temporizador de meditação silenciosa">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span id="timerText">3 min Silêncio</span>
+                </button>
+
+                <!-- Botão Compartilhar WhatsApp no Topo -->
+                <button onclick="shareOnWhatsApp()" class="flex items-center space-x-1 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 transition-all" title="Compartilhar no WhatsApp">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                    </svg>
+                    <span class="hidden sm:inline">WhatsApp</span>
+                </button>
+
+                <!-- Tamanho de Fonte -->
+                <div class="flex items-center bg-slate-200/60 dark:bg-slate-800 rounded-full px-2 py-1 space-x-1">
+                    <button onclick="changeFontSize(-1)" class="px-1.5 hover:text-gold-500 font-bold text-sm" title="Diminuir texto">A-</button>
+                    <span class="text-[10px] text-slate-400">|</span>
+                    <button onclick="changeFontSize(1)" class="px-1.5 hover:text-gold-500 font-bold text-sm" title="Aumentar texto">A+</button>
+                </div>
+
+                <!-- Alternador de Tema -->
+                <button onclick="toggleTheme()" class="p-2 rounded-full bg-slate-200/60 dark:bg-slate-800 hover:text-gold-500 transition-colors" title="Alternar Modo Claro / Noturno">
+                    <svg id="themeIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Corpo do Card / Conteúdo de Meditação -->
+        <article id="readingArea" class="p-6 sm:p-10 space-y-8 text-base transition-all duration-200">
+            
+            <!-- Cabeçalho do Dia & Título -->
+            <div class="text-center space-y-3">
+                <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-gold-400/10 dark:bg-gold-500/15 border border-gold-500/30 text-gold-700 dark:text-gold-300 font-semibold text-xs tracking-wider uppercase">
+                    <span>📅 DIA 1</span>
+                    <span class="w-1 h-1 rounded-full bg-gold-500"></span>
+                    <span>AUTOEXAME ESPIRITUAL</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-slate-900 dark:text-gold-200 tracking-tight leading-tight">
+                    A Sondagem do Coração
+                </h1>
+
+                <!-- Foco -->
+                <div class="max-w-xl mx-auto pt-1">
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 italic font-serif flex items-center justify-center gap-2">
+                        <span class="text-gold-500">✦</span>
+                        <strong class="font-semibold text-slate-800 dark:text-slate-100 not-italic">Foco:</strong> 
+                        Convidar o Espírito Santo a vasculhar as motivações secretas e áreas ocultas da vida.
+                        <span class="text-gold-500">✦</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Divisória Ornamental -->
+            <div class="flex items-center justify-center space-x-4 text-gold-500/50">
+                <div class="h-[1px] w-16 bg-gradient-to-r from-transparent to-gold-400"></div>
+                <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
+                </svg>
+                <div class="h-[1px] w-16 bg-gradient-to-l from-transparent to-gold-400"></div>
+            </div>
+
+            <!-- Card de Destaque: Versículo Central -->
+            <div class="relative overflow-hidden bg-gradient-to-br from-gold-500/10 via-gold-500/5 to-transparent dark:from-gold-500/15 dark:via-sanctuary-800/80 dark:to-sanctuary-900 border-l-4 border-gold-500 rounded-2xl p-5 sm:p-6 shadow-sm">
+                <div class="absolute -right-6 -bottom-6 text-gold-500/10 dark:text-gold-500/5 pointer-events-none">
+                    <svg class="w-32 h-32" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                    </svg>
+                </div>
+                <p class="relative z-10 font-serif text-xl sm:text-2xl text-slate-900 dark:text-gold-100 font-medium italic leading-relaxed text-center sm:text-left">
+                    "Examine-se, pois, o homem a si mesmo, e assim coma do pão e beba do cálice."
+                </p>
+                <p class="relative z-10 mt-3 text-right text-xs sm:text-sm font-semibold tracking-wider text-gold-700 dark:text-gold-400 uppercase">
+                    — 1 Coríntios 11:28
+                </p>
+            </div>
+
+            <!-- Seção de Leitura Bíblica -->
+            <section class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-bold tracking-widest text-gold-700 dark:text-gold-400 uppercase flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                        Leitura Bíblica do Dia
+                    </h2>
+                    <span class="text-xs font-serif font-bold text-slate-500 dark:text-slate-400">Salmo 139:1-4, 23-24</span>
+                </div>
+
+                <div class="bg-slate-50 dark:bg-sanctuary-800/60 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-serif italic text-base leading-relaxed">
+                    <p class="mb-2"><span class="text-xs font-sans font-bold text-gold-600 not-italic mr-1">v.1-4</span> "Senhor, tu me sondas e me conheces. Sabes quando me assento e quando me levanto; de longe penetras os meus pensamentos. Esquadrinhas o meu andar e o meu deitar e conheces todos os meus caminhos. Ainda a palavra me não chegou à língua, e tu, Senhor, já a conheces toda."</p>
+                    <p><span class="text-xs font-sans font-bold text-gold-600 not-italic mr-1">v.23-24</span> "Sonda-me, ó Deus, e conhece o meu coração; prova-me e conhece os meus pensamentos. Vê se há em mim algum caminho mau e guia-me pelo caminho eterno."</p>
+                </div>
+            </section>
+
+            <!-- Reflexão -->
+            <section class="space-y-3">
+                <h2 class="text-xs font-bold tracking-widest text-gold-700 dark:text-gold-400 uppercase flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                    Reflexão Devocional
+                </h2>
+                
+                <div class="text-slate-700 dark:text-slate-300 leading-relaxed font-serif text-lg text-justify space-y-4">
+                    <p class="drop-cap">
+                        O autoexame bíblico não começa com nossa própria capacidade de julgamento, pois nossa mente pode tentar esconder nossas próprias falhas. Precisamos que o Espírito Santo — que perscruta o mais íntimo de Deus e dos corações humanos — lance Sua luz sobre nós. O verdadeiro exame busca identificar o pecado para arrancá-lo de nossa vida, não para nos afastar da comunhão com o Senhor.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Perguntas para Meditação com Interatividade -->
+            <section class="space-y-4">
+                <h2 class="text-xs font-bold tracking-widest text-gold-700 dark:text-gold-400 uppercase flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Perguntas para Meditação e Autoexame
+                </h2>
+
+                <div class="space-y-3">
+                    <!-- Pergunta 1 -->
+                    <div class="group p-4 bg-slate-50 dark:bg-sanctuary-800/70 hover:bg-gold-500/5 dark:hover:bg-sanctuary-700/50 border border-slate-200 dark:border-slate-800 rounded-xl transition-all">
+                        <div class="flex items-start space-x-3">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-gold-500/20 text-gold-600 dark:text-gold-400 flex items-center justify-center font-bold text-xs mt-0.5">1</span>
+                            <div class="flex-1 space-y-2">
+                                <p class="text-slate-800 dark:text-slate-200 font-medium">
+                                    Eu tenho permitido que Deus tenha acesso total a todas as áreas da minha vida, ou há segredos e gavetas fechadas que tenho medo de expor a Ele?
+                                </p>
+                                <textarea placeholder="Anote sua reflexão pessoal aqui..." class="w-full text-sm bg-white dark:bg-sanctuary-950/80 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-slate-700 dark:text-slate-300 focus:outline-none focus:border-gold-500 transition-colors resize-none h-16"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pergunta 2 -->
+                    <div class="group p-4 bg-slate-50 dark:bg-sanctuary-800/70 hover:bg-gold-500/5 dark:hover:bg-sanctuary-700/50 border border-slate-200 dark:border-slate-800 rounded-xl transition-all">
+                        <div class="flex items-start space-x-3">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-gold-500/20 text-gold-600 dark:text-gold-400 flex items-center justify-center font-bold text-xs mt-0.5">2</span>
+                            <div class="flex-1 space-y-2">
+                                <p class="text-slate-800 dark:text-slate-200 font-medium">
+                                    Minha motivação para me batizar e participar da mesa do Senhor é puramente amar, obedecer e honrar a Cristo, ou busco apenas a aprovação de pessoas?
+                                </p>
+                                <textarea placeholder="Anote sua reflexão pessoal aqui..." class="w-full text-sm bg-white dark:bg-sanctuary-950/80 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-slate-700 dark:text-slate-300 focus:outline-none focus:border-gold-500 transition-colors resize-none h-16"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Oração do Dia -->
+            <section class="relative bg-gradient-to-b from-amber-500/10 via-amber-500/5 to-transparent dark:from-gold-500/10 dark:to-sanctuary-950 border border-gold-500/40 rounded-2xl p-6 sm:p-8 text-center space-y-4">
+                <div class="flex items-center justify-center space-x-2 text-gold-600 dark:text-gold-400 font-serif text-sm tracking-widest uppercase">
+                    <span>🕊️ Oração do Dia</span>
+                </div>
+                
+                <p class="font-serif text-xl sm:text-2xl text-slate-900 dark:text-gold-100 font-medium italic leading-relaxed max-w-xl mx-auto">
+                    "Sonda-me, ó Deus, e conhece o meu coração; prova-me e conhece os meus pensamentos. Vê se há em mim algum caminho mau e guia-me pelo caminho eterno."
+                </p>
+
+                <div class="pt-2">
+                    <button id="amenBtn" onclick="confirmAmen()" class="inline-flex items-center space-x-2 px-6 py-2.5 rounded-full bg-gold-500 hover:bg-gold-600 text-slate-950 font-bold text-sm shadow-lg shadow-gold-500/20 hover:scale-105 active:scale-95 transition-all">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Concluir Oração (Amém)</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Bloco de Compartilhamento -->
+            <section class="p-5 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-gold-500/10 dark:from-emerald-950/40 dark:via-sanctuary-800 dark:to-gold-950/30 rounded-2xl border border-emerald-500/20 text-center space-y-3">
+                <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Edifique Outras Vidas</p>
+                <p class="text-sm text-slate-600 dark:text-slate-300">Compartilhe esta meditação e convide mais pessoas a terem um tempo a sós com Deus.</p>
+                
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <!-- Botão WhatsApp Principal -->
+                    <button onclick="shareOnWhatsApp()" class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/30 transition-all hover:scale-105 active:scale-95">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                        </svg>
+                        <span>Enviar no WhatsApp</span>
+                    </button>
+
+                    <!-- Botão Copiar Link/Texto -->
+                    <button onclick="copyShareableLink()" class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-sanctuary-700 hover:bg-slate-300 dark:hover:bg-sanctuary-600 text-slate-800 dark:text-slate-200 font-medium text-sm transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                        </svg>
+                        <span>Copiar Link</span>
+                    </button>
+                </div>
+            </section>
+
+        </article>
+
+        <!-- Rodapé do Card -->
+        <footer class="px-6 py-4 bg-slate-50 dark:bg-sanctuary-950 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <div>
+                <span>Jornada de Renovação • Comunhão & Ceia</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Coração em Silêncio e Oração</span>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 bg-slate-900 text-gold-300 border border-gold-500/40 px-4 py-3 rounded-xl shadow-2xl transition-all duration-300 flex items-center space-x-2 z-50 text-sm">
+        <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toastMsg">Mensagem</span>
+    </div>
+
+    <!-- Script de Interatividades -->
+    <script>
+        // Função para Gerar Texto Formatado para WhatsApp
+        function getDevotionalText() {
+            const currentUrl = window.location.href.startsWith('http') ? window.location.href : '';
+            const linkPart = currentUrl ? `\n\n🌐 *Acesse o card interativo completo:* ${currentUrl}` : '';
+
+            return `✨ *MOMENTO COM DEUS | DIA 1* ✨\n📖 *A Sondagem do Coração*\n\n*Foco:* Convidar o Espírito Santo a vasculhar as motivações secretas e áreas ocultas da vida.\n\n━━━━━━━━━━━━━━━━━━━━\n📜 *"Examine-se, pois, o homem a si mesmo, e assim coma do pão e beba do cálice."* _(1 Coríntios 11:28)_\n━━━━━━━━━━━━━━━━━━━━\n\n📖 *Leitura Bíblica:* Salmo 139:1-4, 23-24\n\n💡 *Reflexão:* O autoexame bíblico não começa com nossa própria capacidade de julgamento. Precisamos que o Espírito Santo lance Sua luz sobre nós para identificar o pecado e arrancá-lo de nossa vida.\n\n✍️ *Perguntas para Autoexame:*\n1. Tenho permitido que Deus tenha acesso total a todas as áreas da minha vida?\n2. Minha motivação é puramente amar e obedecer a Cristo, ou busco aprovação humana?\n\n🕊️ *Oração do Dia:*\n_"Sonda-me, ó Deus, e conhece o meu coração; prova-me e conhece os meus pensamentos. Vê se há em mim algum caminho mau e guia-me pelo caminho eterno. Amém!"_${linkPart}`;
+        }
+
+        // Compartilhar Diretamente no WhatsApp
+        function shareOnWhatsApp() {
+            const message = encodeURIComponent(getDevotionalText());
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Copiar Link ou Texto
+        function copyShareableLink() {
+            const currentUrl = window.location.href;
+            const textToCopy = currentUrl.startsWith('http') ? currentUrl : getDevotionalText();
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(currentUrl.startsWith('http') ? 'Link copiado com sucesso!' : 'Devocional copiado com sucesso!');
+            } catch (err) {
+                showToast('Erro ao copiar.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Alternador de Tema (Escuro / Claro)
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            showToast(isDark ? 'Modo Noturno / Santuário ativado.' : 'Modo Pergaminho / Diurno ativado.');
+        }
+
+        // Ajuste de Tamanho de Fonte
+        let currentSize = 1;
+        const baseSizes = ['text-base', 'text-lg', 'text-xl'];
+        function changeFontSize(delta) {
+            const readingArea = document.getElementById('readingArea');
+            if (delta > 0 && currentSize < 2) {
+                currentSize++;
+            } else if (delta < 0 && currentSize > 0) {
+                currentSize--;
+            }
+            readingArea.className = readingArea.className.replace(/text-(base|lg|xl)/g, '') + ' ' + baseSizes[currentSize];
+            showToast('Fonte ajustada.');
+        }
+
+        // Notificação Amigável
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Sintetizador de Som Suave (Sino / Chime em Web Audio API)
+        function playChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(528, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(264, ctx.currentTime + 3);
+
+                gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 3);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start();
+                osc.stop(ctx.currentTime + 3);
+            } catch (e) {
+                // Audio opcional
+            }
+        }
+
+        // Temporizador de Meditação
+        let timerInterval = null;
+        let secondsLeft = 180;
+        let isTimerRunning = false;
+
+        function toggleTimer() {
+            const timerBtn = document.getElementById('timerBtn');
+            const timerText = document.getElementById('timerText');
+
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                secondsLeft = 180;
+                timerText.innerText = "3 min Silêncio";
+                showToast("Temporizador pausado.");
+                return;
+            }
+
+            isTimerRunning = true;
+            playChime();
+            showToast("Momento de silêncio iniciado. Respire e medite.");
+
+            timerInterval = setInterval(() => {
+                secondsLeft--;
+                const min = Math.floor(secondsLeft / 60);
+                const sec = secondsLeft % 60;
+                timerText.innerText = `${min}:${sec < 10 ? '0' : ''}${sec}`;
+
+                if (secondsLeft <= 0) {
+                    clearInterval(timerInterval);
+                    isTimerRunning = false;
+                    secondsLeft = 180;
+                    timerText.innerText = "3 min Silêncio";
+                    playChime();
+                    showToast("Tempo de meditação silenciosa concluído.");
+                }
+            }, 1000);
+        }
+
+        // Ação do Botão Amém
+        function confirmAmen() {
+            playChime();
+            const btn = document.getElementById('amenBtn');
+            btn.innerHTML = `
+                <svg class="w-4 h-4 text-emerald-950" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                </svg>
+                <span>Oração Concluída! Amém.</span>
+            `;
+            btn.classList.remove('bg-gold-500', 'hover:bg-gold-600');
+            btn.classList.add('bg-emerald-400', 'text-slate-950');
+            showToast("Deus abençoe seu momento de oração!");
+        }
+    </script>
+</body>
+</html>
